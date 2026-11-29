@@ -172,11 +172,16 @@ while (true)
     }
 }
 
-static ScreenBufferData GetScreenBufferData(int hitValue, int screenHitYPosition, LineDrawData lineDrawData)
+static ScreenBufferData GetScreenBufferData(int hitValue, int currentScreenRow, LineDrawData lineDrawData)
 {
-    if (screenHitYPosition < lineDrawData.LineDrawStartRowIndex || screenHitYPosition >= lineDrawData.LineDrawEndRowIndex)
+    if (currentScreenRow < lineDrawData.LineDrawStartRowIndex)
     {
         return new ScreenBufferData(' ', ConsoleColor.Black);
+    }
+
+    if ( currentScreenRow > lineDrawData.LineDrawEndRowIndex )
+    {
+        return new ScreenBufferData('*', ConsoleColor.DarkRed);
     }
 
     ConsoleColor color = hitValue switch
